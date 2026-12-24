@@ -35,7 +35,7 @@ jobs:
   prepare:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Get Target Ref
         id: app-ref
         run: |
@@ -62,14 +62,14 @@ jobs:
         ports:
           - 8000:8000
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ inputs.source-repository }}
           ref: ${{ needs.prepare.outputs.ref }}
-      - uses: pnpm/action-setup@v3
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: latest
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: ".node-version"
           cache: pnpm
@@ -80,10 +80,8 @@ jobs:
         env:
           TZ: Asia/Tokyo
       - name: Publish to Cloudflare Pages
-        uses: cloudflare/pages-action@1
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           accountId: d8ffa051ff726193056507455bf58eb1
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          projectName: ${{ inputs.cloudflare-project-name }}
-          directory: dist/
-          branch: main
+          command: pages deploy dist/ --project-name=${{ inputs.cloudflare-project-name }} --branch=main
