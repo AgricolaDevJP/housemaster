@@ -36,13 +36,13 @@ jobs:
       run:
         working-directory: ${{ inputs.working-directory }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           # TODO: replace with another role
           role-to-assume: arn:aws:iam::131551699606:role/agricoladb-server-github-actions-role
           aws-region: ap-northeast-1
-      - uses: fujiwara/lambroll@v1
+      - uses: fujiwara/lambroll@dc19bec9dd162b5d9eba760048d2a0bcb56caa87 # v1.6.1
         with:
           version: v1.0.1
       - name: Get Target Version Tag
